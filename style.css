@@ -102,6 +102,7 @@ main:focus{outline:none}
 .lese li{margin-top:6px}
 .lese li::marker{color:var(--aksent)}
 .knapp{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;padding:10px 22px;border-radius:12px;background:var(--tekst);color:var(--bg);font-weight:600;line-height:1.4;text-decoration-line:none}
+.knapp:focus-visible{outline-color:var(--tekst)}
 .knapp:hover{text-decoration-line:underline}
 .app-topp .logo{width:min(480px,100%);height:auto}
 .lese .galleri{max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px;margin:40px 0}
