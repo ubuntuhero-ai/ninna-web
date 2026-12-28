@@ -1,25 +1,121 @@
-:root{--blekk:#10272B;--papir:#F5F2EC;--bg:#F5F2EC;--fg:#10272B;--muted:#4a5a5d;--kort:#ffffff;--linje:#ddd8ce;--lenke:#0b5c66}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1f22;--fg:#F5F2EC;--muted:#b9c2c3;--kort:#132c30;--linje:#24474c;--lenke:#8fd3dc}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main,header,footer{max-width:760px;margin:0 auto;padding:0 20px}
-header{display:flex;align-items:center;gap:12px;padding-top:28px;padding-bottom:8px}
-header img{width:40px;height:40px}
-header a{color:var(--fg);text-decoration:none;font-weight:700;font-size:20px;letter-spacing:.02em}
-h1{font-size:32px;line-height:1.2;margin:28px 0 8px}
-h2{font-size:21px;margin:32px 0 6px}
-p,li{color:var(--fg)}
-.lede{font-size:19px;color:var(--muted)}
-a{color:var(--lenke)}
-.kort{background:var(--kort);border:1px solid var(--linje);border-radius:16px;padding:20px;margin:24px 0;display:flex;gap:20px;align-items:center}
-.kort img{width:96px;height:96px;border-radius:22%;flex:none}
-.kort h2{margin-top:0}
-nav.under a{margin-right:18px}
-footer{color:var(--muted);font-size:14px;padding-top:40px;padding-bottom:40px;border-top:1px solid var(--linje);margin-top:48px}
-.app-topp{display:flex;gap:20px;align-items:center;margin-top:24px}
-.app-topp img{width:120px;height:120px;border-radius:22%}
-@media (max-width:520px){.kort,.app-topp{flex-direction:column;align-items:flex-start}h1{font-size:27px}}
-.app-topp .logo{width:min(480px,100%);height:auto;border-radius:0}
-.skjult{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.galleri{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:24px 0}
-.galleri img{width:100%;height:auto;border-radius:12px;border:1px solid var(--linje)}
+@font-face{font-family:Manrope;src:url("/fonts/manrope-var.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  --bg:#F5F2EC;--tekst:#10272B;--dempet:#4A5A5D;--linje:#DDD8CE;
+  --aksent:#D66F4B;
+  --flate:#10272B;--flate-tekst:#F5F2EC;--flate-dempet:#B7C1C1;--flate-linje:#2F474B;
+  --marg:clamp(22px,5vw,48px);
+  --seksjon:112px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0C1D20;--tekst:#F5F2EC;--dempet:#AEB9B9;--linje:#24474C;
+  --flate:#16343A;--flate-linje:#345459;
+}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tekst);font-family:Manrope,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.0625rem;font-weight:450;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img{display:block;max-width:100%}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+p,li{text-wrap:pretty}
+h1{font-size:clamp(2.375rem,1.5rem + 3.6vw,4rem);line-height:1.08;letter-spacing:-.035em;margin:0}
+h2{font-size:clamp(1.75rem,1.4rem + 1.4vw,2.25rem);line-height:1.16;letter-spacing:-.025em;margin:0}
+h3{font-size:1.3125rem;line-height:1.25;letter-spacing:-.015em;margin:0}
+
+a{color:inherit;text-decoration-line:underline;text-decoration-color:var(--aksent);text-decoration-thickness:1.5px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2.5px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+main:focus{outline:none}
+
+.topp,main,.bunn{width:100%;max-width:calc(1120px + 2*var(--marg));margin-inline:auto;padding-inline:var(--marg)}
+.skjult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hopp{position:absolute;left:var(--marg);top:-100px;z-index:1;background:var(--tekst);color:var(--bg);padding:12px 18px;border-radius:8px;font-weight:600}
+.hopp:focus{top:12px;outline-color:var(--tekst)}
+
+/* Toppmeny */
+.topp{display:flex;flex-wrap:wrap;align-items:center;gap:0 32px;padding-top:24px;font-size:.9375rem;font-weight:600;line-height:1.5}
+.topp a{display:inline-flex;align-items:center;min-height:44px;text-decoration-line:none}
+.topp a:hover,.topp [aria-current]{text-decoration-line:underline}
+.topp .merke{gap:12px;font-size:1.125rem;font-weight:700;letter-spacing:-.015em;margin-right:auto}
+.topp .merke:hover{text-decoration-line:none}
+.meny,.sprak{display:flex;gap:28px}
+.sprak{gap:16px}
+.sprak a:not([aria-current]){color:var(--dempet)}
+
+/* Forside */
+.hero{padding-top:88px}
+.hero h1{max-width:850px}
+/* «programvareselskap.» skal få plass på en linje også på små telefoner */
+.hero h1:lang(nb){font-size:min(clamp(2.375rem,1.5rem + 3.6vw,4rem),(100vw - 2*var(--marg))/9.7)}
+.lede{font-size:clamp(1.1875rem,1.05rem + .6vw,1.4375rem);line-height:1.5;letter-spacing:-.01em;color:var(--dempet);max-width:680px;margin:20px 0 0}
+.fakta{list-style:none;margin:40px 0 0;padding:10px 0;border-block:1px solid var(--linje);display:flex;flex-wrap:wrap;gap:0 48px;font-size:.9375rem;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums}
+.fakta li{display:flex;align-items:center;min-height:44px}
+.fakta a,.lenker a,.firma a{display:inline-flex;align-items:center;min-height:44px}
+
+.seksjon{margin-top:var(--seksjon);scroll-margin-top:32px}
+.intro{color:var(--dempet);margin:12px 0 0;max-width:680px}
+
+.flate{background:var(--flate);color:var(--flate-tekst);border-radius:24px;padding:56px}
+.flate .intro{color:var(--flate-dempet)}
+.deler{display:grid;grid-template-columns:1fr 1fr;margin-top:40px}
+.del{display:flex;flex-direction:column;align-items:flex-start}
+.del:first-child{padding-right:48px}
+.del+.del{padding-left:48px;border-left:1px solid var(--flate-linje)}
+.del p{color:var(--flate-dempet);margin:12px 0 20px}
+.del a{margin-top:auto;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+.del svg{color:var(--aksent);flex:none}
+
+.spill{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.spill>li{display:flex;gap:20px;border-top:1px solid var(--linje);padding:28px 0 20px}
+.spill img{width:72px;height:72px;border-radius:22%;flex:none}
+.spill p{margin:6px 0 0;max-width:24.5rem}
+.spill .pris{color:var(--dempet);margin-top:2px}
+.lenker{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:6px;font-size:.9375rem;font-weight:600;line-height:1.5}
+.merknad{color:var(--dempet);font-size:.9375rem;margin:12px 0 0}
+
+.firma{margin:32px 0 0;border-bottom:1px solid var(--linje)}
+.firma>div{display:grid;grid-template-columns:200px 1fr;column-gap:24px;align-items:center;border-top:1px solid var(--linje);padding:6px 0;min-height:56px}
+.firma dt{color:var(--dempet)}
+.firma dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:0 24px}
+.oppslag{margin:20px 0 0}
+
+.bunn{margin-top:var(--seksjon);padding-bottom:40px}
+.bunn div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;border-top:1px solid var(--linje);padding-top:20px;color:var(--dempet);font-size:.9375rem;font-variant-numeric:tabular-nums}
+.bunn p{margin:0}
+.bunn a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Undersider: spillsider, personvern og støtte */
+.lese{padding-top:64px}
+.lese>*{max-width:680px}
+.lese h1{font-size:clamp(2rem,1.5rem + 2vw,2.75rem);line-height:1.12;letter-spacing:-.03em}
+.lese h2{font-size:1.4375rem;line-height:1.25;letter-spacing:-.02em;margin:44px 0 0}
+.lese h3{font-size:1.125rem;margin:28px 0 0}
+.lese p{margin:12px 0 0}
+.lese .lede{margin-top:16px}
+.lese ul{margin:12px 0 0;padding-left:1.25em}
+.lese li{margin-top:6px}
+.lese li::marker{color:var(--aksent)}
+.app-topp .logo{width:min(480px,100%);height:auto}
+.lese .galleri{max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px;margin:40px 0}
+.galleri a{display:block;border-radius:14px}
+.galleri img{width:100%;height:auto;border-radius:14px}
+
+@media (max-width:759px){
+  :root{--seksjon:64px}
+  .topp{padding-top:14px;gap:0 20px}
+  .meny{order:3;width:100%;gap:24px}
+  .hero{padding-top:48px}
+  .fakta{margin-top:28px;flex-direction:column;padding:6px 0}
+  .fakta li{min-height:40px}
+  .flate{border-radius:20px;padding:28px 24px}
+  .deler{grid-template-columns:1fr;margin-top:28px}
+  .del:first-child{padding:0 0 20px}
+  .del+.del{padding:28px 0 0;border-left:0;border-top:1px solid var(--flate-linje)}
+  .spill{grid-template-columns:1fr}
+  .spill img{width:64px;height:64px}
+  .firma>div{grid-template-columns:1fr;padding:12px 0 8px}
+  .firma dd:not(:has(a)){padding-bottom:6px}
+  .lese{padding-top:36px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
