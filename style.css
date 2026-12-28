@@ -47,7 +47,7 @@ main:focus{outline:none}
 /* Forside */
 .hero{padding-top:88px}
 .hero h1{max-width:850px}
-/* Lavere minstestørrelse, så «programvareselskap.» får plass på en linje på vanlige telefoner */
+/* Lavere minstestørrelse, så «konsulentselskap.» får plass på en linje på vanlige telefoner */
 .hero h1:lang(nb){font-size:clamp(2rem,.9rem + 4.5vw,4rem)}
 .lede{font-size:clamp(1.1875rem,1.05rem + .6vw,1.4375rem);line-height:1.5;letter-spacing:-.01em;color:var(--dempet);max-width:680px;margin:20px 0 0}
 .fakta{list-style:none;margin:40px 0 0;padding:10px 0;border-block:1px solid var(--linje);display:flex;flex-wrap:wrap;gap:0 48px;font-size:.9375rem;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums}
@@ -68,13 +68,16 @@ main:focus{outline:none}
 .del a{margin-top:auto;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
 .del svg{color:var(--aksent);flex:none}
 
+.tjenester{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.tjenester>li{border-top:1px solid var(--linje);padding:28px 24px 36px 0}
+.tjenester p{color:var(--dempet);margin:10px 0 0;max-width:29rem}
+
 .spill{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
 .spill>li{display:flex;gap:20px;border-top:1px solid var(--linje);padding:28px 0 20px}
 .spill>li>div{display:flex;flex-direction:column;min-width:0}
 .spill h3 a{display:inline-block;padding-block:9px;margin-block:-9px}
 .spill img{width:72px;height:72px;border-radius:22%;flex:none}
 .spill p{margin:6px 0 0;max-width:24.5rem}
-.spill .pris{color:var(--dempet);margin-top:2px}
 .lenker{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:auto;padding-top:6px;font-size:.9375rem;font-weight:600;line-height:1.5}
 .merknad{color:var(--dempet);font-size:.9375rem;margin:12px 0 0}
 
@@ -120,6 +123,8 @@ main:focus{outline:none}
   .hero{padding-top:48px}
   .fakta{margin-top:28px;flex-direction:column;padding:6px 0}
   .flate{border-radius:20px;padding:28px 24px}
+  .tjenester{grid-template-columns:minmax(0,1fr)}
+  .tjenester>li{padding:22px 0 24px}
   .deler{grid-template-columns:minmax(0,1fr);margin-top:28px}
   .del:first-child{padding:0 0 20px}
   .del+.del{padding:28px 0 0;border-left:0;border-top:1px solid var(--flate-linje)}

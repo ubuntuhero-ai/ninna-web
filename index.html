@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ninna AS | Norwegian software company</title>
-<meta name="description" content="Ninna AS is a Norwegian software company. We run ScandiBots, which provides AI tools and consulting for businesses, and we make mobile games.">
+<script>
+/* Engelsk er standard. Norsk nettleser sendes til /no/, men ikke når man kommer fra en side på ninna.no (da er språket valgt) eller følger en lenke til et avsnitt. */
+if(/^(nb|nn|no)\b/i.test(navigator.language||"")&&!location.hash&&!/[?&]lang=en\b/.test(location.search)&&document.referrer.indexOf(location.origin+"/")!==0)location.replace("/no/")
+</script>
+<title>Ninna AS | Software and consulting</title>
+<meta name="description" content="Ninna AS is a Norwegian software and consulting company. We work with software development, AI, security reviews and technical assessments, and run ScandiBots.">
 <link rel="canonical" href="https://ninna.no/">
 <link rel="alternate" hreflang="en" href="https://ninna.no/">
 <link rel="alternate" hreflang="nb" href="https://ninna.no/no/">
@@ -17,11 +21,11 @@
 <link rel="icon" href="/img/ninna-ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/style.css?v=3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ninna AS">
-<meta property="og:title" content="Ninna AS | Norwegian software company">
-<meta property="og:description" content="Ninna AS is a Norwegian software company. We run ScandiBots, which provides AI tools and consulting for businesses, and we make mobile games.">
+<meta property="og:title" content="Ninna AS | Software and consulting">
+<meta property="og:description" content="Ninna AS is a Norwegian software and consulting company. We work with software development, AI, security reviews and technical assessments, and run ScandiBots.">
 <meta property="og:url" content="https://ninna.no/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="nb_NO">
@@ -38,19 +42,29 @@
 <a class="hopp" href="#innhold">Skip to content</a>
 <header class="topp">
 <a class="merke" href="/"><picture><source srcset="/img/ninna-ikon-lys.svg" media="(prefers-color-scheme: dark)"><img src="/img/ninna-ikon.svg" alt="" width="32" height="32"></picture>Ninna AS</a>
-<nav class="meny" aria-label="Main"><a href="#scandibots">ScandiBots</a><a href="#games">Games</a><a href="#contact">Contact</a></nav>
+<nav class="meny" aria-label="Main"><a href="#services">Services</a><a href="#scandibots">ScandiBots</a><a href="#contact">Contact</a></nav>
 <nav class="sprak" aria-label="Language"><a href="/" lang="en" hreflang="en" aria-current="page">English</a><a href="/no/" lang="nb" hreflang="nb">Norsk</a></nav>
 </header>
 <main id="innhold" tabindex="-1">
 <div class="hero">
-<h1>Ninna AS is a Norwegian software company.</h1>
-<p class="lede">We run <a href="#scandibots">ScandiBots</a>, which provides AI tools and consulting for businesses. We also make mobile games.</p>
+<h1>Ninna AS is a Norwegian software and consulting company.</h1>
+<p class="lede">We develop software and AI solutions, carry out security reviews and advise businesses on technology.</p>
 <ul class="fakta">
 <li><a href="https://virksomhet.brreg.no/en/oppslag/enheter/916872208">Org. no. 916&nbsp;872&nbsp;208</a></li>
 <li>Registered in Norway, founded 2016</li>
 <li><a href="mailto:kristian@ninna.no">kristian@ninna.no</a></li>
 </ul>
 </div>
+
+<section class="seksjon" id="services" aria-labelledby="h-tjenester">
+<h2 id="h-tjenester">Services</h2>
+<ul class="tjenester">
+<li><h3>Software development</h3><p>Web applications, apps, integrations and internal systems.</p></li>
+<li><h3>AI and automation</h3><p>AI agents and chatbots for routine tasks, with human approval where needed.</p></li>
+<li><h3>Security reviews</h3><p>We review code, access and configuration, and deliver a report with findings, risk and recommended measures.</p></li>
+<li><h3>Assessments and advice</h3><p>Internal assessments of systems, suppliers and technology choices, as a basis for decisions.</p></li>
+</ul>
+</section>
 
 <section class="seksjon flate" id="scandibots" aria-labelledby="h-scandibots">
 <h2 id="h-scandibots">ScandiBots</h2>
@@ -70,31 +84,27 @@
 </section>
 
 <section class="seksjon" id="games" aria-labelledby="h-spill">
-<h2 id="h-spill">Games</h2>
-<p class="intro">Four mobile games, all published on Google Play by Ninna AS.</p>
+<h2 id="h-spill">Game design</h2>
+<p class="intro">We design, develop and publish our own games on Google Play.</p>
 <ul class="spill">
 <li><img src="/img/spill/fly-figures.webp" alt="" width="288" height="288" loading="lazy"><div>
 <h3><a href="/fly-figures/">Fly Figures</a></h3>
 <p>A calm counting and maths game for children aged 5 to 13.</p>
-<p class="pris">A paid app with no ads and no <span class="hel">in-app</span> purchases.</p>
 <div class="lenker"><a href="https://play.google.com/store/apps/details?id=no.ninna.flyfigures">Google Play<span class="skjult">, Fly Figures</span></a><a href="/fly-figures/privacy/">Privacy<span class="skjult">, Fly Figures</span></a><a href="/fly-figures/support/">Support<span class="skjult">, Fly Figures</span></a></div>
 </div></li>
 <li><img src="/img/spill/iron-aurora.webp" alt="" width="288" height="288" loading="lazy"><div>
 <h3>Iron Aurora</h3>
 <p>An arcade shooter where you take over enemy planes.</p>
-<p class="pris">The first two sectors are free. One purchase opens the full game.</p>
 <div class="lenker"><a href="https://play.google.com/store/apps/details?id=no.ninna.ironaurora">Google Play<span class="skjult">, Iron Aurora</span></a><a href="/iron-aurora/privacy/">Privacy<span class="skjult">, Iron Aurora</span></a><a href="/iron-aurora/support/">Support<span class="skjult">, Iron Aurora</span></a></div>
 </div></li>
 <li><img src="/img/spill/lanternline.webp" alt="" width="288" height="288" loading="lazy"><div>
 <h3>Lanternline</h3>
 <p>A quiet ice-fishing game across five lakes.</p>
-<p class="pris">The first lake is free. One purchase opens the other four.</p>
 <div class="lenker"><a href="https://play.google.com/store/apps/details?id=no.ninna.lanternline">Google Play<span class="skjult">, Lanternline</span></a><a href="/lanternline/privacy/">Privacy<span class="skjult">, Lanternline</span></a><a href="mailto:kristian@ninna.no?subject=Lanternline%20support">Email<span class="skjult"> support for Lanternline</span></a></div>
 </div></li>
 <li><img src="/img/spill/dustwick.webp" alt="" width="288" height="288" loading="lazy"><div>
 <h3>Dustwick</h3>
 <p>A calm sorting game about emptying old houses.</p>
-<p class="pris">Available as a free demo, with no <span class="hel">in-app</span> purchases.</p>
 <div class="lenker"><a href="https://play.google.com/store/apps/details?id=no.ninna.dustwick">Google Play<span class="skjult">, Dustwick</span></a><a href="/dustwick/privacy/">Privacy<span class="skjult">, Dustwick</span></a><a href="mailto:kristian@ninna.no?subject=Dustwick%20support">Email<span class="skjult"> support for Dustwick</span></a></div>
 </div></li>
 </ul>
